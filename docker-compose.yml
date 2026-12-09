@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mftour
+      POSTGRES_PASSWORD: mftour
+      POSTGRES_DB: mftour_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - mftour_pg:/var/lib/postgresql/data
+volumes:
+  mftour_pg:
