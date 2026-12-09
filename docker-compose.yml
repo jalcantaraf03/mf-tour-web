@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: mftour
       POSTGRES_DB: mftour_dev
     ports:
-      - "5433:5432"
+      - '5433:5432'
     volumes:
       - mftour_pg:/var/lib/postgresql/data
 volumes:
