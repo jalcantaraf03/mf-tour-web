@@ -1,4 +1,14 @@
-# MF Tour · sitio web (versión básica)
+<div align="center">
+
+<img src="docs/logo.png" alt="MF Tour" width="320">
+
+**Sitio web de traslados privados y tours de día desde Santiago de Chile.**
+Next.js 15 · Fastify · Prisma · PostgreSQL · TypeScript
+
+</div>
+
+![Home en escritorio](docs/hero.png)
+
 
 Sitio de **MF Tour**, traslados privados y tours de día desde Santiago de Chile («Más que un viaje, una experiencia»).
 Es la versión **básica y funcional** (frontend + backend) construida a partir de un prototipo HTML aprobado.
