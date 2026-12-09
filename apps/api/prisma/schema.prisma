@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum QuoteStatus {
+  nuevo
+  contactado
+  confirmado
+  perdido
+}
+
+enum QuoteChannel {
+  whatsapp
+  llamada
+}
+
+/// Datos del negocio (clave/valor): anfitrion, whatsapp, telefono, instagram, rating, viajes, minutos, vehiculo, patente
+model Setting {
+  key       String   @id
+  value     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  key       String  @id
+  label     String
+  sub       String
+  icon      String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Experience {
+  slug      String  @id
+  title     String
+  short     String
+  sub       String
+  icon      String
+  dest      String
+  pt        String
+  dur       String
+  durShort  String
+  who       String
+  lead      String
+  eyebrow   String
+  incl      String[]
+  /// [[hora, título, texto], ...]
+  moments   Json
+  stops     String[]
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+}
+
+model Route {
+  key       String @id
+  label     String
+  icon      String
+  title     String
+  /// Trazado SVG (atributo d)
+  path      String
+  fromPoint String
+  toPoint   String
+  km        String
+  time      String
+  shield    String
+  road      String
+  /// [[etiqueta, texto], ...]
+  stops     Json
+  sortOrder Int    @default(0)
+}
+
+/// Precio base "desde" por servicio o experiencia (key). Valores nulos = placeholder.
+model PriceRule {
+  key               String @id
+  basePrice         Int?
+  stopSurcharge     Int?
+  extraPaxThreshold Int?
+  extraPaxSurcharge Int?
+  nightSurcharge    Int?
+  nightStartHour    Int    @default(22)
+  nightEndHour      Int    @default(6)
+}
+
+model Quote {
+  id              String       @id @default(cuid())
+  service         String
+  serviceLabel    String
+  experienceSlug  String?
+  origin          String
+  destination     String
+  stop            String?
+  travelDate      DateTime?    @db.Date
+  travelTime      String?
+  passengers      Int
+  bags            Int
+  hours           Int?
+  flight          String?
+  name            String
+  phone           String
+  channel         QuoteChannel
+  referencePrice  String?
+  referenceAmount Int?
+  lang            String       @default("es")
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmContent      String?
+  sourcePage      String?
+  status          QuoteStatus  @default(nuevo)
+  notes           String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Faq {
+  id        Int    @id @default(autoincrement())
+  question  String
+  answer    String
+  sortOrder Int    @default(0)
+}
+
+model Review {
+  id        Int       @id @default(autoincrement())
+  source    String
+  author    String
+  text      String
+  rating    Int?
+  date      DateTime?
+  url       String?
+  visible   Boolean   @default(true)
+  sortOrder Int       @default(0)
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
